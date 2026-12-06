@@ -185,7 +185,7 @@ figcaption,.source-note{font-size:13px}
 @media (hover: none) {
   .arc-playback { opacity: .74 }
 }
-.chapter-inner{padding-block:clamp(24px,4vh,60px) 28px}.chapter .eyebrow{color:var(--smoke)}.chapter h2{font-size:clamp(50px,7.4vw,120px);margin:28px 0 22px}
+.chapter-inner{padding-block:clamp(24px,4vh,60px) 28px}.chapter .eyebrow{color:var(--smoke)}.chapter h2{font-size:clamp(48px,6.8vw,110px);letter-spacing:.025em;margin:28px 0 22px}
 .chapter-foot{align-items:end}.chapter-foot>span{color:#aaa;white-space:nowrap}.chapter-foot p{max-width:38em;color:#c2c2bc;font-size:15px}
 .reading>section{max-width:1400px;margin:0 auto;padding-inline:var(--gutter)}
 
@@ -438,7 +438,7 @@ html[data-chapter-turn]::view-transition-new(root){animation-name:chapter-arrive
  .featured,.film-strip,.template-media{grid-template-columns:1fr;gap:16px}
  .practice{min-height:320px;padding:38px var(--home-edge)}.frame-stack{width:calc(100% - 2 * var(--home-edge));aspect-ratio:1.3}.practice-copy h2{font-size:clamp(21px,6.2vw,32px)}.practice-copy p{margin-top:12px}.signature{font-size:12px;gap:8px;margin-top:14px}.signature img{width:34px;height:34px}.frame-scene{mask-image:radial-gradient(ellipse 120px 100px at center,#0001 20%,#0006 86%,#000 138%)}
  .practice-conclusion{display:inline}
- .chapter h2{font-size:clamp(38px,9vw,56px);margin:18px 0}.chapter-foot{align-items:start;flex-direction:column;gap:5px}
+ .chapter h2{font-size:clamp(36px,8.3vw,52px);margin:18px 0}.chapter-foot{align-items:start;flex-direction:column;gap:5px}
  .reading>section{padding-block:20px}.switcher button{width:43px}.film-note{margin-top:8px}.switcher{margin-block:12px}.preview-stage #feature-display{height:310px}
  #creative-films{grid-template-columns:repeat(2,minmax(0,1fr))}#qianchuan-films{grid-template-columns:repeat(3,minmax(0,1fr))}
 
