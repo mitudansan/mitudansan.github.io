@@ -26,15 +26,18 @@
   }
 
   for (const album of document.querySelectorAll('.photo-set')) {
-    album.querySelector('.album-cover').addEventListener('click', event => {
+    const links = [...album.querySelectorAll('a[data-title]')];
+    album.addEventListener('click', event => {
+      const link = event.target.closest('a[data-title]');
+      if (!link || !links.includes(link)) return;
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      slides = [...album.querySelectorAll('a[data-title]')];
+      slides = links;
       const single = slides.length === 1;
       document.getElementById('photo-category').textContent = single ? '' : album.dataset.album;
       pager.hidden = single;
       dialog.toggleAttribute('data-single', single);
-      showSlide(0);
+      showSlide(links.indexOf(link));
       dialog.showModal();
     });
   }

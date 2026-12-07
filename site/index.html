@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010"><title>张嘉伟 · AI 视觉作品集</title><link rel="preload" as="image" href="images/jiawei.jpg" fetchpriority="high"><link rel="stylesheet" href="portfolio.css?v=folio65"><script src="cover-motion.js?v=settle37"></script></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010"><title>张嘉伟 · AI 视觉作品集</title><link rel="preload" as="image" href="images/jiawei.jpg" fetchpriority="high"><link rel="stylesheet" href="portfolio.css?v=folio76"><script src="cover-motion.js?v=settle37"></script></head><body>
 <header class="rail"><a href="#home" class="mark" aria-label="张嘉伟 · 首页">jw<span>.</span></a><nav aria-label="主导航"><a href="#home" aria-current="page">首页</a><a href="#works">作品</a><a href="#experience">工作经历</a><a href="#about">关于我</a></nav><button class="theme" id="theme" type="button" aria-label="切换到深色模式" aria-pressed="false">☼</button></header>
 <main><div class="folio-bar"><span>JIAWEI ZHANG</span><span>北京，中国</span><span>个人作品集 <b>/</b> 2026</span></div><div class="view" id="home" aria-label="首页" role="region" tabindex="-1"><section class="cover-hero" aria-label="首页封面"><div class="cover-inner">
 <div class="overline">
@@ -41,27 +41,75 @@
   <canvas class="work-arcs" aria-hidden="true"></canvas>
   <button type="button" class="arc-playback" aria-label="暂停弧线动效" title="暂停弧线动效" hidden></button>
 
-<div class="chapter-inner"><p class="eyebrow" lang="en">VISUAL WORK</p><h2 id="works-title">视觉作品</h2><div class="chapter-foot"><span>2025 — 2026</span><p>从TVC到创意短片，再到可复用的千川视频</p></div></div></header><section id="selected" class="featured"><div class="feature-copy"><p class="eyebrow">FEATURED FILMS</p><h2>精选作品</h2><p class="film-note">为服装产品创作的一组品牌广告短片（TVC）。从衣服的廓形、材质和穿着场景出发，为每支片子确定色调与节奏，再用 AI 构建人物和环境。希望观众既能看清一件衣服的特点，也能想象自己穿上它的样子。</p><div class="switcher" id="covers" role="group" aria-label="选择主展作品"></div><button class="primary" id="playfirst">播放成片</button></div><div class="preview-stage"><button id="feature-display" aria-label="播放当前精选作品"><img id="feature-poster" src="media/6.jpg" alt=""><span class="play">▶</span><video id="motion-preview" muted playsinline loop preload="none" hidden></video><span id="feature-duration" class="time"></span></button><button class="preview-toggle" type="button" aria-pressed="false">播放预览</button></div></section>
-<section id="creative" class="film-strip"><div><h2>创意短片</h2><p class="film-note">同样是拍服装，每支短片都可以有自己的视觉语言。有的从人物和情节入手，让穿搭成为故事的一部分，吸引观众跟着看下去。有的把创意集中在一个瞬间，用意想不到的场景或动作，让人记住衣服出现的那一刻。这组作品借助 AI，把不同的叙事节奏和影像风格带进服装短片，也试着给观众一个停下来看的理由。</p></div><div id="creative-films" class="film-row"></div></section>
-<section id="qianchuan" class="film-strip"><div><h2>千川视频</h2><p class="film-note">面向巨量千川投放，从商品实拍图出发，用 AI 实现原本需要真人试穿、现场取景才能拍出的带货视频。同一组商品图可以搭配不同的出镜人物、穿搭和场景，围绕一款产品的多个卖点生成不同版本。这样既能节省反复约拍、换景和补拍的成本，也能缩短素材制作周期，让更多创意更快进入投放测试。</p></div><div id="qianchuan-films" class="film-row"></div></section>
-<section id="templates" aria-labelledby="templates-title">
-  <p class="eyebrow" lang="en">WORKFLOW COLLECTION</p>
-  <h2 id="templates-title">视频模板</h2>
-  <p class="template-copy">把外部已有的爆款视频或优质内容复刻成可以反复使用的模板。短的可以生成 4–5 秒的开场，完整的可以把一段台词变成 15–30 秒的对话短片。以下是部分模板产出合集，展示了不同模板的实际生成效果。</p>
-  <div class="template-media">
-    <figure>
-      <div id="collections"></div>
-      <figcaption>模板产出合集 · AI 生成与实拍素材对照</figcaption>
-    </figure>
-    <figure class="platform-record">
-      <a href="images/template-platform.png" target="_blank" rel="noopener" aria-label="查看内部平台完整原图">
-        <img src="images/template-platform.png" width="1624" height="1221" loading="lazy" alt="内部平台中部分视频模板的使用情况与投放数据">
-      </a>
-      <figcaption>在内部平台发布模板30+，部分模板取得高消耗数据。</figcaption>
-    </figure>
+  <div class="chapter-inner">
+    <p class="eyebrow" lang="en">VISUAL WORK</p>
+    <h2 id="works-title">视觉作品</h2>
+    <div class="chapter-foot"><span>2025 — 2026</span><p>从TVC到创意短片，再到可复用的千川视频</p></div>
   </div>
-<details class="process"><summary>查看早期 ComfyUI 制作画布</summary><p>在 AI 早期发展阶段，素材与视频的生产工作依托 ComfyUI 完成，下列图片记录了这一阶段的生产方式。</p><div class="process-grid">
-<a href="images/canvas.jpg" target="_blank" rel="noopener"><img src="images/canvas.jpg" loading="lazy" alt="打开早期素材制作画布大图"></a><a href="images/nodes.jpg" target="_blank" rel="noopener"><img loading="lazy" src="images/nodes.jpg" alt="打开节点连接细节大图"></a></div></details></section>
+</header>
+  <section id="selected" class="featured" aria-labelledby="brand-title">
+    <div class="preview-stage">
+      <button type="button" id="feature-display" aria-label="播放当前品牌宣传视频">
+        <img id="feature-poster" src="media/5.jpg" alt=""><span class="play" aria-hidden="true">▶</span>
+        <video id="motion-preview" muted playsinline loop preload="none" hidden></video>
+        <span id="feature-duration" class="time"></span>
+      </button>
+      <button class="preview-toggle" type="button" aria-pressed="false">播放预览</button>
+    </div>
+    <div class="brand-editorial">
+      <div class="brand-heading">
+        <h2 id="brand-title">品牌宣传视频</h2>
+        <p class="eyebrow" lang="en">BRAND PROMOTIONAL VIDEOS</p>
+      </div>
+      <div class="feature-copy">
+        <p class="film-note">为服装产品创作的一组品牌广告短片（TVC）。从衣服的廓形、材质和穿着场景出发，为每支片子确定色调与节奏，再用 AI 构建人物和环境。希望观众既能看清一件衣服的特点，也能想象自己穿上它的样子。</p>
+        <button type="button" class="primary" id="playfirst">播放成片</button>
+      </div>
+      <div class="switcher" id="covers" role="group" aria-label="选择品牌宣传视频"></div>
+    </div>
+  </section>
+<div class="works-spread">
+  <section id="creative" aria-labelledby="creative-title">
+    <div class="creative-intro">
+      <div class="work-section-title">
+        <h2 id="creative-title">创意短片</h2>
+        <p class="eyebrow" lang="en">CREATIVE SHORT FILMS</p>
+      </div>
+      <p class="film-note">同样是拍服装，每支短片都可以有自己的视觉语言。有的从人物和情节入手，让穿搭成为故事的一部分，吸引观众跟着看下去。有的把创意集中在一个瞬间，用意想不到的场景或动作，让人记住衣服出现的那一刻。这组作品借助 AI，把不同的叙事节奏和影像风格带进服装短片，也试着给观众一个停下来看的理由。</p>
+    </div>
+    <div id="creative-films" class="film-row"></div>
+  </section>
+  <section id="qianchuan" aria-labelledby="qianchuan-title">
+    <div class="work-section-title">
+      <h2 id="qianchuan-title">千川视频</h2>
+      <p class="eyebrow" lang="en">QIANCHUAN VIDEO ADS</p>
+    </div>
+    <p class="film-note">面向巨量千川投放，从商品实拍图出发，用 AI 实现原本需要真人试穿、现场取景才能拍出的带货视频。同一组商品图可以搭配不同的出镜人物、穿搭和场景，围绕一款产品的多个卖点生成不同版本。这样既能节省反复约拍、换景和补拍的成本，也能缩短素材制作周期，让更多创意更快进入投放测试。</p>
+    <div id="qianchuan-films" class="film-row"></div>
+  </section>
+  <section id="templates" aria-labelledby="templates-title">
+    <div class="template-intro">
+      <div class="work-section-title">
+        <h2 id="templates-title">视频模板</h2>
+        <p class="eyebrow" lang="en">VIDEO TEMPLATES</p>
+      </div>
+      <p class="template-copy">把外部的优质视频或内部的爆款内容制作成可以反复使用的模板。用户可以根据不同使用场景，按需替换产品参考图，或只提供全新的文本文案，无论是生成 4–5 秒的开场，还是完整的整条成片，都能做到快速出片。以下是部分模板产出合集，展示不同模板的实际生成效果。</p>
+    </div>
+    <div class="template-media">
+      <figure>
+        <div id="collections"></div>
+        <figcaption>模板产出合集 · AI 生成与实拍素材对照</figcaption>
+      </figure>
+      <figure class="platform-record">
+        <a href="images/template-platform.png" target="_blank" rel="noopener" aria-label="查看内部平台完整原图">
+          <img src="images/template-platform.png" width="1624" height="1221" loading="lazy" alt="内部平台中部分视频模板的使用情况与投放数据">
+        </a>
+        <figcaption>在内部平台发布模板30+，部分模板取得高消耗数据。</figcaption>
+      </figure>
+    </div>
+  <details class="process"><summary>查看早期 ComfyUI 制作画布</summary><p>在 AI 早期发展阶段，素材与视频的生产工作依托 ComfyUI 完成，下列图片记录了这一阶段的生产方式。</p><div class="process-grid">
+  <a href="images/canvas.jpg" target="_blank" rel="noopener"><img src="images/canvas.jpg" loading="lazy" alt="打开早期素材制作画布大图"></a><a href="images/nodes.jpg" target="_blank" rel="noopener"><img loading="lazy" src="images/nodes.jpg" alt="打开节点连接细节大图"></a></div></details></section>
+</div>
 </div><div class="view reading" id="experience" role="region" aria-labelledby="experience-title" tabindex="-1" hidden>
   <header class="chapter">
     <svg class="experience-wave" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -119,37 +167,26 @@
         <p>通过产品设计竞赛，把课堂练习发展成完整的设计方案，从最初的草图一路做到效果图和参赛展板。</p>
       </div>
       <figure class="campus-portfolio">
-        <figcaption>在校与实习期间的设计作品</figcaption>
-        <div class="campus-plates">
-          <div class="photo-set" data-album="排版图">
-            <a class="album-cover" href="images/campus/aed-board.jpg" data-title="公共服务视角下的 AED 设备与服务系统设计" aria-haspopup="dialog" aria-label="查看排版图，共五张">
-              <span class="album-proof album-proof-pair" aria-hidden="true">
-                <img src="images/campus/aed-board-thumb.webp" alt="" loading="lazy">
-                <img src="images/campus/monitor-board-thumb.webp" alt="" loading="lazy">
-              </span>
-              <span class="album-label">排版图 <small>5 张</small></span>
-            </a>
-            <a hidden href="images/campus/monitor-board.jpg" data-title="婴儿智能监护仪"></a>
-            <a hidden href="images/campus/privacy-board.jpg" data-title="公共隐私座椅"></a>
-            <a hidden href="images/campus/chair-board.jpg" data-title="新中式官帽椅"></a>
-            <a hidden href="images/campus/rail-board.jpg" data-title="轨道交通安全防护设计"></a>
-          </div>
-          <div class="photo-set" data-album="渲染&amp;白膜">
-            <a class="album-cover" href="images/campus/aed-open.png" data-title="AED 自动体外除颤器 · 开盖视图" aria-haspopup="dialog" aria-label="查看渲染与白膜图，共八张">
-              <span class="album-proof album-proof-studies" aria-hidden="true">
-                <img src="images/campus/aed-open.png" alt="" loading="lazy">
-                <img src="images/campus/aed-cabinet.png" alt="" loading="lazy">
-              </span>
-              <span class="album-label">渲染&amp;白膜 <small>8 张</small></span>
-            </a>
-            <a hidden href="images/campus/aed-cabinet.png" data-title="AED 自动体外除颤器 · 收纳展示"></a>
-            <a hidden href="images/campus/bed-render.jpg" data-fit="images/campus/bed-fit.webp" data-title="木质床架 · 形态变化"></a>
-            <a hidden href="images/campus/bed-configurations.png" data-title="木质床架 · 组合方案"></a>
-            <a hidden href="images/campus/bed-stages.png" data-title="木质床架 · 展开过程"></a>
-            <a hidden href="images/campus/sewing-model.jpg" data-title="缝纫机建模"></a>
-            <a hidden href="images/campus/dryer-model.jpg" data-title="吹风机建模"></a>
-            <a hidden href="images/campus/mechanism-model.jpg" data-title="伸缩结构建模"></a>
-          </div>
+        <figcaption>在校期间设计作品 <span>排版图 · 6 张</span></figcaption>
+        <div class="campus-plates photo-set" data-album="排版图">
+          <a class="album-cover" href="images/campus/aed-board.jpg" data-title="公共服务视角下的 AED 设备与服务系统设计" aria-haspopup="dialog" aria-label="查看公共服务视角下的 AED 设备与服务系统设计排版图">
+            <img src="images/campus/aed-board-thumb.webp" alt="" loading="lazy">
+          </a>
+          <a class="album-cover" href="images/campus/monitor-board.jpg" data-title="婴儿智能监护仪" aria-haspopup="dialog" aria-label="查看婴儿智能监护仪排版图">
+            <img src="images/campus/monitor-board-thumb.webp" alt="" loading="lazy">
+          </a>
+          <a class="album-cover" href="images/campus/cat-bathing-machine.jpg" data-fit="images/campus/cat-bathing-machine-view.webp" data-title="猫咪洗浴机" aria-haspopup="dialog" aria-label="查看猫咪洗浴机排版图">
+            <img src="images/campus/cat-bathing-machine-thumb.webp" alt="" loading="lazy">
+          </a>
+          <a class="album-cover" href="images/campus/medicine-locator-bracelet.jpg" data-fit="images/campus/medicine-locator-bracelet-view.webp" data-title="老人储药定位手环" aria-haspopup="dialog" aria-label="查看老人储药定位手环排版图">
+            <img src="images/campus/medicine-locator-bracelet-thumb.webp" alt="" loading="lazy">
+          </a>
+          <a class="album-cover" href="images/campus/ruyi-circle-chair.jpg" data-fit="images/campus/ruyi-circle-chair-view.webp" data-title="“如意”圈椅" aria-haspopup="dialog" aria-label="查看“如意”圈椅排版图">
+            <img src="images/campus/ruyi-circle-chair-thumb.webp" alt="" loading="lazy">
+          </a>
+          <a class="album-cover" href="images/campus/automatic-shopping-cart.jpg" data-fit="images/campus/automatic-shopping-cart-view.webp" data-title="自动超市购物车" aria-haspopup="dialog" aria-label="查看自动超市购物车排版图">
+            <img src="images/campus/automatic-shopping-cart-thumb.webp" alt="" loading="lazy">
+          </a>
         </div>
       </figure>
     </section>
@@ -163,14 +200,6 @@
     </section>
   </div>
   <div class="profile-notes">
-    <section aria-labelledby="profile-awards-title">
-      <h3 id="profile-awards-title">荣誉与奖项</h3>
-      <ul class="profile-awards">
-        <li><span>龙牙技术服务部优秀项目经理</span><strong>一等奖</strong></li>
-        <li><span>2025“越来越好”国际设计大赛</span><strong>入围奖</strong></li>
-        <li><span>湛江科技学院数字媒体大赛</span><strong>二等奖</strong></li>
-      </ul>
-    </section>
     <section aria-labelledby="profile-details-title">
       <h3 id="profile-details-title">个人资料</h3>
       <dl class="profile-details">
@@ -190,6 +219,21 @@
         </div>
       </address>
     </section>
+    <section aria-labelledby="profile-tools-title">
+      <h3 id="profile-tools-title">常用工具</h3>
+      <ul class="profile-inventory" role="list"><li>剪映专业版</li><li>Codex</li><li>Trae</li><li>OpenClaw</li><li>TapNow</li><li>Photoshop</li><li>Rhino</li><li>KeyShot</li></ul>
+    </section>
+    <section aria-labelledby="profile-models-title">
+      <h3 id="profile-models-title">常用模型系列</h3>
+      <ul class="profile-inventory" role="list"><li>Gemini</li><li>DeepSeek</li><li>Seedance</li><li>GPT</li><li>Claude</li></ul>
+    </section>
+    <section aria-labelledby="profile-awards-title">
+      <h3 id="profile-awards-title">荣誉与奖项</h3>
+      <ul class="profile-awards">
+        <li><span>龙牙技术服务部优秀项目经理</span><strong>一等奖</strong></li>
+        <li><span>2025“越来越好”国际设计大赛</span><strong>入围奖</strong></li>
+      </ul>
+    </section>
   </div>
 </div>
 </div></main>
@@ -201,7 +245,7 @@
   </footer>
 </dialog>
 <dialog id="viewer" aria-labelledby="current"><div class="playerHead"><strong id="current"></strong><button id="close" aria-label="关闭播放器">关闭 ×</button></div><div class="screen"><video controls playsinline preload="metadata"></video></div><div class="playlist" aria-label="切换作品"></div></dialog>
-<script src="portfolio.js?v=templates37"></script><script src="studio.js?v=portrait56"></script><script src="works-arcs.js?v=rings44"></script><script src="profile-gallery.js?v=resume60"></script></body></html>
+<script src="portfolio.js?v=brand77"></script><script src="studio.js?v=portrait56"></script><script src="works-arcs.js?v=rings44"></script><script src="profile-gallery.js?v=boards66"></script></body></html>
 
 
 

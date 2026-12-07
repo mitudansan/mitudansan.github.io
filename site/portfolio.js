@@ -1,8 +1,9 @@
 const durations=[26,79,38,26,16,56,33,53,11,21,23,36,26,82,15,16];
 const byId=id=>document.getElementById(id);
-const featured=[6,5,10,3];
-const creative=[0,1,4,15];
-const qianchuan=[2,9,8,11,12];
+const brandNames = new Map([[5, '二代轻骑'], [6, '寒锋加强版'], [3, '隐秋羽绒服']]);
+const featured = [...brandNames.keys()];
+const creative=[10,0,1,4,15];
+const qianchuan=[2,9,8,11];
 const collections=[13];
 const groups=[featured,creative,qianchuan,collections];
 const viewer=byId('viewer'),video=viewer.querySelector('video'),queue=viewer.querySelector('.playlist');
@@ -37,13 +38,15 @@ function selectFilm(id){
   poster.animate([{opacity:.55,transform:'scale(1.025)'},{opacity:1,transform:'scale(1)'}],{duration:260,easing:'ease-out'});
  }
  byId('feature-duration').textContent=time(durations[id]);
+ byId('feature-display').setAttribute('aria-label','播放品牌宣传视频：'+brandNames.get(id));
  document.dispatchEvent(new Event('filmchange'));
  for(const button of byId('covers').children)button.setAttribute('aria-pressed',String(Number(button.dataset.id)===id));
 }
-for(const [index,id] of featured.entries()){
+for(const [id,name] of brandNames){
  const button=document.createElement('button');
+ button.type='button';
  button.dataset.id=id;
- button.setAttribute('aria-label','选择第 '+(index+1)+' 条主展作品');
+ button.setAttribute('aria-label','选择品牌宣传视频：'+name+'，时长 '+time(durations[id]));
  button.innerHTML='<img src="media/'+id+'.jpg" alt="">';
  button.onclick=()=>selectFilm(id);
  byId('covers').append(button);
