@@ -1,14 +1,26 @@
-const durations=[26,79,38,26,16,56,33,53,11,21,23,36,26,82,15,16];
+const durations=[26,79,38,26,16,56,33,53,11,21,23,36,26,82,15,16,26,29];
 const byId=id=>document.getElementById(id);
-const brandNames = new Map([[5, '二代轻骑'], [6, '寒锋加强版'], [3, '隐秋羽绒服']]);
-const featured = [...brandNames.keys()];
-const creative=[10,0,1,4,15];
+const filmNames = new Map([
+  [5, '二代轻骑'],
+  [6, '寒锋加强版'],
+  [3, '隐秋羽绒服'],
+  [16, '隐秋羽绒服 · CG静电1'],
+  [17, '寒锋加强版 · 拼图CG']
+]);
+const featured = [5,17,6,3];
+const creative=[16,10,0,1,4,15];
 const qianchuan=[2,9,8,11];
 const collections=[13];
 const groups=[featured,creative,qianchuan,collections];
 const viewer=byId('viewer'),video=viewer.querySelector('video'),queue=viewer.querySelector('.playlist');
 function time(sec){return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+const spendRecord = byId('top-spend');
+const spendVideo = byId('top-spend-video');
+spendRecord.addEventListener('toggle', () => {
+ if (!spendRecord.open) spendVideo.pause();
+});
 function openFilm(id){
+ spendVideo.pause();
  byId("motion-preview").pause();
  const group=groups.find(items=>items.includes(id));
  byId('current').textContent=(group.indexOf(id)+1)+' / '+group.length;
@@ -23,7 +35,8 @@ function openFilm(id){
 }
 function tile(id,hero=false){
  const sec=durations[id],el=document.createElement('button');
- el.className=hero?'cover':'tile';el.setAttribute('aria-label','播放'+(collections.includes(id)?'模板合集':'作品')+'，时长 '+time(sec));
+ const title=filmNames.get(id) || (collections.includes(id)?'模板合集':'作品');
+ el.className=hero?'cover':'tile';el.setAttribute('aria-label','播放'+title+'，时长 '+time(sec));
  const img='<img src="media/'+id+'.jpg" alt="" loading="'+(hero?'eager':'lazy')+'">';
  el.innerHTML=hero?img+'<span class="play">▶</span><span class="coverText"><em>'+time(sec)+'</em></span>':'<span class="thumb">'+img+'<span class="time">'+time(sec)+'</span></span>';
  el.onclick=()=>openFilm(id);return el
@@ -38,11 +51,12 @@ function selectFilm(id){
   poster.animate([{opacity:.55,transform:'scale(1.025)'},{opacity:1,transform:'scale(1)'}],{duration:260,easing:'ease-out'});
  }
  byId('feature-duration').textContent=time(durations[id]);
- byId('feature-display').setAttribute('aria-label','播放品牌宣传视频：'+brandNames.get(id));
+ byId('feature-display').setAttribute('aria-label','播放品牌宣传视频：'+filmNames.get(id));
  document.dispatchEvent(new Event('filmchange'));
  for(const button of byId('covers').children)button.setAttribute('aria-pressed',String(Number(button.dataset.id)===id));
 }
-for(const [id,name] of brandNames){
+for(const id of featured){
+ const name=filmNames.get(id);
  const button=document.createElement('button');
  button.type='button';
  button.dataset.id=id;
@@ -92,6 +106,7 @@ function chapterFor(fragment) {
 function showView(moveFocus = false, landAtEnd = false) {
  const fragment = location.hash.slice(1);
  const active = chapterFor(fragment);
+ if (active.id !== 'works') spendVideo.pause();
  if (viewer.open) viewer.close();
  views.forEach(view => { view.hidden = view !== active; });
  navItems.forEach((link, index) => {
