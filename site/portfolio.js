@@ -1,14 +1,15 @@
-const durations=[26,79,38,26,16,56,33,53,11,21,23,36,26,82,15,16,26,29];
+const durations=[26,79,38,26,16,56,33,53,11,21,23,36,26,82,15,16,26,29,57];
 const byId=id=>document.getElementById(id);
 const filmNames = new Map([
   [5, '二代轻骑'],
   [6, '寒锋加强版'],
   [3, '隐秋羽绒服'],
   [16, '隐秋羽绒服 · CG静电1'],
-  [17, '寒锋加强版 · 拼图CG']
+  [17, '寒锋加强版 · 拼图CG'],
+  [18, '隐秋羽绒服 · CG科普']
 ]);
 const featured = [5,17,6,3];
-const creative=[16,10,0,1,4,15];
+const creative=[18,16,10,0,1,4,15];
 const qianchuan=[2,9,8,11];
 const collections=[13];
 const groups=[featured,creative,qianchuan,collections];
@@ -68,7 +69,29 @@ for(const id of featured){
 selectFilm(selectedFilm);
 byId('feature-display').onclick=()=>openFilm(selectedFilm);
 
-creative.forEach(id=>byId('creative-films').append(tile(id)));
+creative.forEach(id => {
+ const film = tile(id);
+ film.querySelector('img').src = 'media/creative-' + id + '-first.jpg';
+ byId('creative-films').append(film);
+});
+const creativeRow = byId('creative-films');
+const creativePrev = byId('creative-prev');
+const creativeNext = byId('creative-next');
+function updateCreativeControls() {
+ const end = creativeRow.scrollWidth - creativeRow.clientWidth;
+ creativePrev.disabled = creativeRow.scrollLeft <= 1;
+ creativeNext.disabled = creativeRow.scrollLeft >= end - 1;
+}
+function moveCreative(direction) {
+ const tiles = creativeRow.querySelectorAll('.tile');
+ if (tiles.length < 2) return;
+ const step = tiles[1].offsetLeft - tiles[0].offsetLeft;
+ creativeRow.scrollBy({left: direction * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+}
+creativePrev.addEventListener('click', () => moveCreative(-1));
+creativeNext.addEventListener('click', () => moveCreative(1));
+creativeRow.addEventListener('scroll', updateCreativeControls, {passive:true});
+new ResizeObserver(updateCreativeControls).observe(creativeRow);
 qianchuan.forEach(id=>byId('qianchuan-films').append(tile(id)));
 collections.forEach(id=>byId('collections').append(tile(id)));
 byId('playfirst').onclick=()=>openFilm(selectedFilm);

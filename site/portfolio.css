@@ -579,3 +579,35 @@ html[data-chapter-turn]::view-transition-new(root){animation-name:chapter-arrive
 }
 
 
+
+/* Creative films stay in one scrollable row. */
+#creative-films {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 4 * clamp(8px, 1.2vw, 18px)) / 5);
+  grid-template-columns: none;
+  justify-content: start;
+  gap: clamp(8px, 1.2vw, 18px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+#creative-films::-webkit-scrollbar { display: none }
+#creative-films .tile { scroll-snap-align: start }
+.creative-controls { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px }
+.creative-controls button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #454545;
+  background: #454545;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 20px;
+}
+.creative-controls button:disabled { opacity: .35; cursor: default }
+@media (max-width: 800px) {
+  #creative-films { grid-auto-columns: calc((100% - 2 * 10px) / 3); gap: 10px }
+}
+@media (max-width: 480px) {
+  #creative-films { grid-auto-columns: calc((100% - 8px) / 2); gap: 8px }
+}
